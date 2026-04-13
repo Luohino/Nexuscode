@@ -1,0 +1,46 @@
+/* src/renderer/styles/terminal.css — Terminal panel */
+#terminal-panel {
+  height: 250px; min-height: 100px;
+  display: flex; flex-direction: column;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+}
+
+.terminal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 500;
+  color: var(--text-secondary);
+  min-height: 30px;
+}
+
+.terminal-header .terminal-tabs {
+  display: flex; gap: 2px;
+}
+.terminal-tab {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.terminal-tab:hover { background: var(--bg-hover); }
+.terminal-tab.active { background: var(--bg-tertiary); color: var(--text-primary); }
+
+.terminal-actions {
+  display: flex; gap: 4px;
+}
+
+.terminal-container {
+  flex: 1; overflow: hidden;
+  padding: 4px 8px;
+}
+
+/* Override xterm theme */
+.terminal-container .xterm {
+  padding: 4px;
+}
+.terminal-container .xterm-viewport::-webkit-scrollbar {
+  width: 6px;
+}

@@ -1,0 +1,79 @@
+/* src/renderer/styles/editor.css — Editor area + tabs */
+#editor-area {
+  flex: 1; display: flex; flex-direction: column;
+  min-width: 200px; overflow: hidden;
+  background: var(--bg-primary);
+}
+
+#tab-bar {
+  display: flex; align-items: center;
+  height: 36px; min-height: 36px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none;
+}
+#tab-bar::-webkit-scrollbar { display: none; }
+
+.tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 14px; height: 100%;
+  font-size: 12px; color: var(--text-secondary);
+  border-right: 1px solid var(--border);
+  cursor: pointer; white-space: nowrap;
+  transition: all var(--transition-fast);
+  position: relative;
+  user-select: none;
+}
+.tab:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.tab.active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+.tab.active::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent);
+}
+.tab .tab-close {
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px; opacity: 0;
+  font-size: 14px; line-height: 1;
+  transition: all var(--transition-fast);
+}
+.tab:hover .tab-close { opacity: 0.6; }
+.tab .tab-close:hover { opacity: 1; background: var(--bg-hover); }
+
+.tab-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--warning);
+  flex-shrink: 0;
+}
+
+#editor-container {
+  flex: 1; position: relative; overflow: hidden;
+}
+
+/* Welcome screen when no file is open */
+.editor-welcome {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100%; gap: 16px;
+  color: var(--text-muted);
+}
+.editor-welcome h1 {
+  font-size: 28px; font-weight: 300;
+  background: linear-gradient(135deg, var(--accent), var(--info));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.editor-welcome p { font-size: 13px; }
+.editor-welcome kbd {
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
